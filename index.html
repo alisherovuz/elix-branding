@@ -61,7 +61,7 @@ p{text-wrap:pretty}a{color:inherit}::selection{background:var(--tape);color:var(
 
 <!-- Hero -->
 <style>
-.hero{position:relative;padding:clamp(28px,5vw,56px) 0 clamp(56px,8vw,96px)}
+.hero{overflow-x:clip;position:relative;padding:clamp(28px,5vw,56px) 0 clamp(56px,8vw,96px)}
 .ruler{display:flex;justify-content:space-between;font:600 11px/1 Archivo,sans-serif;color:var(--soft);border-bottom:1.5px solid var(--cut);padding-bottom:6px;margin-bottom:clamp(28px,4vw,48px);background:repeating-linear-gradient(90deg,var(--cut) 0 1px,transparent 1px 10%) bottom/100% 8px no-repeat}
 .ruler span{transform:translateX(-50%)}.ruler span:first-child{transform:none}.ruler span:last-child{transform:none}
 .crop{position:relative}
@@ -101,9 +101,22 @@ p{text-wrap:pretty}a{color:inherit}::selection{background:var(--tape);color:var(
   </div>
 </div></section>
 
+<!-- Belts -->
+<style>
+.belt{overflow:hidden;border-block:1.5px dashed var(--cut);height:46px;display:flex;align-items:center;background:var(--liner)}
+.belt>div{display:flex;width:max-content;animation:belt 38s linear infinite}
+.belt.rev>div{animation-direction:reverse}
+.belt span{flex:none;font-weight:800;font-stretch:125%;font-size:15px;letter-spacing:-.02em;color:color-mix(in srgb,var(--vinyl) 32%,transparent);padding-right:34px;display:inline-flex;align-items:center;gap:34px}
+.belt span::after{flex:none;content:"";width:6px;height:6px;background:color-mix(in srgb,var(--tape) 55%,transparent)}
+.belt.on-dark{background:var(--green);border-color:rgba(248,243,234,.2)}
+.belt.on-dark span{color:rgba(248,243,234,.3)}
+@keyframes belt{to{transform:translateX(-50%)}}
+</style>
+<div class="belt" aria-hidden="true"><div></div></div>
+
 <!-- Price list -->
 <style>
-.prices{padding:clamp(64px,9vw,112px) 0;border-top:1.5px dashed var(--cut)}
+.prices{padding:clamp(64px,9vw,112px) 0}
 .sec-t{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,44px)}
 .sec-t h2{font-size:clamp(40px,6vw,84px)}
 .sec-t p{margin:0;color:var(--soft);max-width:26em}
@@ -135,9 +148,11 @@ p{text-wrap:pretty}a{color:inherit}::selection{background:var(--tape);color:var(
   <div class="ask"><div><b>Ro'yxatda yo'q narsa kerakmi?</b><p>Yozing, o'lcham va narxini hisoblab beramiz.</p></div><a class="tape" href="https://t.me/elixbranding" target="_blank" rel="noopener"><svg><use href="#tg"/></svg>Telegramda so'rash</a></div>
 </div></section>
 
+<div class="belt rev" aria-hidden="true"><div></div></div>
+
 <!-- Process -->
 <style>
-.proc{padding:clamp(64px,9vw,112px) 0;border-top:1.5px dashed var(--cut)}
+.proc{padding:clamp(64px,9vw,112px) 0}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--vinyl)}
 .steps li{padding:22px 24px 0 0;position:relative}
 .steps li::before{content:"";position:absolute;top:-1.5px;left:0;width:1.5px;height:14px;background:var(--vinyl)}
@@ -155,6 +170,8 @@ p{text-wrap:pretty}a{color:inherit}::selection{background:var(--tape);color:var(
     <li><h3>Topshirish</h3><p>Tayyor ishni topshiramiz.</p></li>
   </ol>
 </div></section>
+
+<div class="belt on-dark" aria-hidden="true"><div></div></div>
 
 <!-- Contact: the drenched close -->
 <style>
@@ -215,6 +232,7 @@ const G=[
   {i:'nabor',n:"Biznes sovg'a, 2 talik nabor",d:"Logotipingiz bilan sovg'a to'plami.",p:100000,u:'dona'}]}
 ];
 const IMG={harf:'img/harf.webp',setka:'img/setka.webp',oracal:'img/oracal.webp',banner:'img/banner.webp',xbanner:'img/xbanner.webp',bayroq:'img/bayroq.webp',nabor:'img/nabor.webp'};
+document.querySelectorAll('.belt>div').forEach(d=>{d.innerHTML='<span>elix</span>'.repeat(40)});
 const f=n=>n.toLocaleString('ru-RU').replace(/\s/g,' ');
 const bar=document.querySelector('.bar'),tk=document.querySelector('.hero .cta'),cl=document.querySelector('#aloqa');
 const vis=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));vis.size?bar.setAttribute('data-off',''):bar.removeAttribute('data-off')});io.observe(tk);io.observe(cl);
