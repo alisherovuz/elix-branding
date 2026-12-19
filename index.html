@@ -114,11 +114,12 @@ p{text-wrap:pretty}a{color:inherit}::selection{background:var(--tape);color:var(
 .grp{margin-top:40px}
 .grp h3{display:inline-block;background:var(--vinyl);color:var(--on-vinyl);font-size:clamp(18px,1.8vw,22px);font-stretch:118%;letter-spacing:-.01em;line-height:1;padding:12px 16px 11px;margin-bottom:6px}
 .list{list-style:none;margin:0;padding:0}
-.it{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:16px 28px;align-items:center;padding:22px 0;border-bottom:1.5px dashed var(--cut)}
+.it{display:grid;grid-template-columns:176px minmax(0,1.5fr) minmax(0,1fr) auto;gap:16px 28px;align-items:center;padding:22px 0;border-bottom:1.5px dashed var(--cut)}
+.ph{display:block;width:100%;height:auto;aspect-ratio:4/3;align-self:start;object-fit:cover;background:var(--vinyl)}
 .it h4{margin:0 0 4px;font-size:clamp(20px,2vw,24px);font-weight:800;font-stretch:112%;letter-spacing:-.02em;color:var(--vinyl);line-height:1.1}
 .it p{margin:0;color:var(--soft);font-size:16px}
 .pr{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.pr b{font-size:clamp(24px,2.4vw,32px);font-weight:900;font-stretch:112%;letter-spacing:-.03em;color:var(--vinyl);line-height:1}
+.pr b{white-space:nowrap;font-size:clamp(24px,2.4vw,32px);font-weight:900;font-stretch:112%;letter-spacing:-.03em;color:var(--vinyl);line-height:1}
 .pr s{color:var(--soft)}.pr span{color:var(--soft);font-size:15px}
 .pr i{font-style:normal;background:var(--tape);color:var(--tape-ink);font-weight:800;font-size:13px;padding:4px 8px;transform:rotate(-3deg);display:inline-block}
 .it .acts{display:flex;gap:8px}
@@ -127,12 +128,14 @@ p{text-wrap:pretty}a{color:inherit}::selection{background:var(--tape);color:var(
 .ask{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:44px;padding:24px;outline:1.5px dashed var(--cut);outline-offset:-1.5px}
 .ask b{font-size:clamp(20px,2vw,24px);font-weight:800;font-stretch:112%;color:var(--vinyl);letter-spacing:-.02em}
 .ask p{margin:4px 0 0;color:var(--soft)}
+.note{margin:14px 0 0;font-size:14px;color:var(--soft)}
 .fine{margin-top:20px;font-size:14px;color:var(--soft)}
-@media(max-width:760px){.it{grid-template-columns:minmax(0,1fr) auto;padding:20px 0}.it .txt{grid-column:1/-1}.it .tape span{display:none}.it .tape{width:48px;padding:0}}
+@media(max-width:760px){.it{grid-template-columns:112px minmax(0,1fr) auto;padding:20px 0}.it .ph{grid-row:span 2}.it .txt{grid-column:2/-1}.it .pr{grid-column:2;gap:2px 6px}.pr b{font-size:22px}.pr s,.pr span{font-size:14px}.it .tape span{display:none}.it .tape{width:48px;padding:0}}
 </style>
 <section class="prices" id="narxlar"><div class="w">
   <div class="sec-t"><h2>Narxlar</h2><p>Boshlang'ich narxlar. Yakuniy narx o'lcham, miqdor va dizaynga qarab kelishiladi.</p></div>
   <div id="groups"></div>
+  <p class="note">Rasmlar namuna sifatida. Tez orada bajarilgan ishlarimiz rasmlari qo'yiladi.</p>
   <div class="ask"><div><b>Ro'yxatda yo'q narsa kerakmi?</b><p>Yozing, o'lcham va narxini hisoblab beramiz.</p></div><a class="tape" href="https://t.me/elixbranding" target="_blank" rel="noopener"><svg><use href="#tg"/></svg>Telegramda so'rash</a></div>
 </div></section>
 
@@ -203,19 +206,21 @@ p{text-wrap:pretty}a{color:inherit}::selection{background:var(--tape);color:var(
 {
 const G=[
  {t:'Tashqi reklama',items:[
-  {n:"Bo'rtma harflar",d:"Do'kon va ofis peshtoqi uchun hajmli harflar.",p:6000,o:8000,u:'1 sm'},
-  {n:'Setka oracal',d:"Oynaga perforatsiyali plyonka: tashqaridan rasm, ichkaridan ko'rinish.",p:35000,u:'1 m²'},
-  {n:'Oracal',d:'Oyna, devor va vitrinalar uchun rangli plyonka.',p:30000,u:'1 m²'},
-  {n:'Banner',d:'Katta hajmdagi banner chop etish.',p:25000,u:'1 m²'},
-  {n:'X-banner (pauk)',d:"Yig'iladigan stend, banner bilan.",p:400000,u:'dona'}]},
+  {i:'harf',n:"Bo'rtma harflar",d:"Do'kon va ofis peshtoqi uchun hajmli harflar.",p:6000,o:8000,u:'1 sm'},
+  {i:'setka',n:'Setka oracal',d:"Oynaga perforatsiyali plyonka: tashqaridan rasm, ichkaridan ko'rinish.",p:35000,u:'1 m²'},
+  {i:'oracal',n:'Oracal',d:'Oyna, devor va vitrinalar uchun rangli plyonka.',p:30000,u:'1 m²'},
+  {i:'banner',n:'Banner',d:'Katta hajmdagi banner chop etish.',p:25000,u:'1 m²'},
+  {i:'xbanner',n:'X-banner (pauk)',d:"Yig'iladigan stend, banner bilan.",p:400000,u:'dona'}]},
  {t:"Biznes sovg'alar",items:[
-  {n:'Bayroq',d:'Brendingiz tushirilgan bayroq.',p:80000,u:'dona'},
-  {n:"Biznes sovg'a, 2 talik nabor",d:"Logotipingiz bilan sovg'a to'plami.",p:100000,u:'dona'}]}
+  {i:'bayroq',n:'Bayroq',d:'Brendingiz tushirilgan bayroq.',p:80000,u:'dona'},
+  {i:'nabor',n:"Biznes sovg'a, 2 talik nabor",d:"Logotipingiz bilan sovg'a to'plami.",p:100000,u:'dona'}]}
 ];
+const IMG={harf:'img/harf.webp',setka:'img/setka.webp',oracal:'img/oracal.webp',banner:'img/banner.webp',xbanner:'img/xbanner.webp',bayroq:'img/bayroq.webp',nabor:'img/nabor.webp'};
 const f=n=>n.toLocaleString('ru-RU').replace(/\s/g,' ');
 const bar=document.querySelector('.bar'),tk=document.querySelector('.ticket .row'),cl=document.querySelector('#aloqa');
 const vis=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));vis.size?bar.setAttribute('data-off',''):bar.removeAttribute('data-off')});io.observe(tk);io.observe(cl);
 document.getElementById('groups').innerHTML=G.map(g=>`<div class="grp"><h3>${g.t}</h3><ul class="list">${g.items.map(i=>`<li class="it">
+ <img class="ph" src="${IMG[i.i]}" alt="${i.n}, namuna rasm" width="800" height="600" loading="lazy" decoding="async">
  <div class="txt"><h4>${i.n}</h4><p>${i.d}</p></div>
  <div class="pr"><b class="num">${f(i.p)}</b>${i.o?`<s class="num">${f(i.o)}</s>`:''}<span>so'm / ${i.u}</span>${i.o?`<i>−${Math.round((1-i.p/i.o)*100)}%</i>`:''}</div>
  <div class="acts"><a class="tape" href="https://t.me/elixbranding" target="_blank" rel="noopener" aria-label="${i.n}: Telegramda buyurtma"><svg><use href="#tg"/></svg><span>Buyurtma</span></a><a class="cutbtn" href="tel:+998995228802" aria-label="${i.n}: qo'ng'iroq qilish"><svg><use href="#ph"/></svg></a></div>
