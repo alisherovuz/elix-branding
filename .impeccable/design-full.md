@@ -49,6 +49,41 @@ typography:
     fontSize: "14px"
     fontWeight: 400
     lineHeight: 1.4
+  wordmark:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "28px"
+    fontWeight: 900
+    lineHeight: 1
+  lead:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(18px, 1.7vw, 21px)"
+    fontWeight: 400
+    lineHeight: 1.55
+  ticket-price:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(22px, 2.3vw, 28px)"
+    fontWeight: 800
+    lineHeight: 1.05
+  contact-number:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(34px, 7.4vw, 108px)"
+    fontWeight: 900
+    lineHeight: 0.95
+  ui:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 600
+    lineHeight: 1
+  small:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: 1.4
+  caption:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "13px"
+    fontWeight: 600
+    lineHeight: 1.3
 rounded:
   none: "0px"
 spacing:
